@@ -45,6 +45,11 @@ const setMenuState = (open) => {
   menuButton.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
   mobileMenu.classList.toggle("is-open", open);
   body.classList.toggle("menu-open", open);
+  if (open) {
+    mobileMenu.querySelector("a").focus();
+  } else {
+    menuButton.focus();
+  }
 };
 
 menuButton.addEventListener("click", () => {
@@ -53,6 +58,12 @@ menuButton.addEventListener("click", () => {
 
 mobileMenu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => setMenuState(false));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenuState(false);
+  }
 });
 
 window.addEventListener(
