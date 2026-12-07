@@ -21,6 +21,7 @@
   <body>
     <div class="page-noise" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
 
     <header class="site-header" data-header>
       <a class="brand" href="#home" aria-label="CXG 首页">
@@ -40,25 +41,27 @@
         可接受新项目
       </a>
 
-      <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false" data-menu-button>
+      <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu" data-menu-button>
         <span></span>
         <span></span>
       </button>
 
-      <div class="mobile-menu" data-mobile-menu>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="移动端主导航" data-mobile-menu>
         <a href="#home">首页 <span>01</span></a>
         <a href="#work">项目 <span>02</span></a>
         <a href="#about">关于 <span>03</span></a>
         <a href="#contact">联系 <span>04</span></a>
-      </div>
+      </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="home" data-section="home">
         <img
           class="hero-image"
           src="assets/hero-portrait.jpg"
           alt="橙色光影中的创意人物"
+          width="1920"
+          height="1280"
           fetchpriority="high"
           data-hero-image
         />
@@ -162,7 +165,7 @@
             <article class="project-row reveal" data-project-row="relay">
               <div class="project-index">02</div>
               <div class="project-visual">
-                <img src="assets/project-code.jpg" alt="带有橙色光线的代码界面" loading="lazy" />
+                <img src="assets/project-code.jpg" alt="带有橙色光线的代码界面" width="1600" height="1067" loading="lazy" />
               </div>
               <div class="project-info">
                 <p class="micro-label">NETWORK TOOL / 2025</p>
@@ -176,7 +179,7 @@
             <article class="project-row reveal" data-project-row="pulse">
               <div class="project-index">03</div>
               <div class="project-visual">
-                <img src="assets/project-architecture.jpg" alt="带有橙色结构线条的现代建筑" loading="lazy" />
+                <img src="assets/project-architecture.jpg" alt="带有橙色结构线条的现代建筑" width="1600" height="1067" loading="lazy" />
               </div>
               <div class="project-info">
                 <p class="micro-label">LIVE DATA / 2024</p>
